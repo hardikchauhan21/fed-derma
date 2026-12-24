@@ -1,0 +1,27 @@
+[project]
+name = "fedderm"
+version = "1.0.0"
+description = "Federated training of a skin lesion classifier across six real hospital collections"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["cryptography", "fastapi", "httpx", "numpy", "prometheus-client", "scikit-learn", "torch", "uvicorn"]
+
+[project.optional-dependencies]
+dev = ["matplotlib", "pandas", "pillow", "pyarrow", "pytest", "ruff", "transformers"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 115
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,9 @@
+data
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+hospital_*_final.pt
+.env

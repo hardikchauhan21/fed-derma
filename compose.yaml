@@ -1,0 +1,47 @@
+# One server and six hospitals, each in its own container and each with only its own images.
+#   python scripts/split_data.py && cp .env.example .env && docker compose up --build
+x-hospital: &hospital
+  build: .
+  depends_on:
+    server: {condition: service_healthy}
+services:
+  server:
+    build: .
+    environment:
+      ROUNDS: ${ROUNDS:-20}
+      HOSPITAL_TOKENS: "0:${TOKEN_0:?},1:${TOKEN_1:?},2:${TOKEN_2:?},3:${TOKEN_3:?},4:${TOKEN_4:?},5:${TOKEN_5:?}"
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 3s
+      retries: 20
+  hospital-0:
+    <<: *hospital
+    environment: {HOSPITAL_TOKEN: "${TOKEN_0}"}
+    command: python -m fedderm.hospital --number 0 --server http://server:8000 --data /data/own.npz
+    volumes: ["./data/hospitals/0.npz:/data/own.npz:ro"]
+  hospital-1:
+    <<: *hospital
+    environment: {HOSPITAL_TOKEN: "${TOKEN_1}"}
+    command: python -m fedderm.hospital --number 1 --server http://server:8000 --data /data/own.npz
+    volumes: ["./data/hospitals/1.npz:/data/own.npz:ro"]
+  hospital-2:
+    <<: *hospital
+    environment: {HOSPITAL_TOKEN: "${TOKEN_2}"}
+    command: python -m fedderm.hospital --number 2 --server http://server:8000 --data /data/own.npz
+    volumes: ["./data/hospitals/2.npz:/data/own.npz:ro"]
+  hospital-3:
+    <<: *hospital
+    environment: {HOSPITAL_TOKEN: "${TOKEN_3}"}
+    command: python -m fedderm.hospital --number 3 --server http://server:8000 --data /data/own.npz
+    volumes: ["./data/hospitals/3.npz:/data/own.npz:ro"]
+  hospital-4:
+    <<: *hospital
+    environment: {HOSPITAL_TOKEN: "${TOKEN_4}"}
+    command: python -m fedderm.hospital --number 4 --server http://server:8000 --data /data/own.npz
+    volumes: ["./data/hospitals/4.npz:/data/own.npz:ro"]
+  hospital-5:
+    <<: *hospital
+    environment: {HOSPITAL_TOKEN: "${TOKEN_5}"}
+    command: python -m fedderm.hospital --number 5 --server http://server:8000 --data /data/own.npz
+    volumes: ["./data/hospitals/5.npz:/data/own.npz:ro"]
