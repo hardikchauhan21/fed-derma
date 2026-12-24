@@ -76,3 +76,5 @@ cp .env.example .env && docker compose up --build             # the same in cont
 ## Sources
 
 Data: [Fed-ISIC2019](https://huggingface.co/datasets/flwrlabs/fed-isic2019) from [FLamby](https://arxiv.org/pdf/2210.04620), images from the ISIC 2019 challenge (CC BY-NC, so research use only). The leak in ISIC 2019 was also measured by [others](https://www.mdpi.com/2076-3417/16/23/11866), and [DermaMNIST has a similar problem](https://arxiv.org/abs/2401.14497). What I add is the count per hospital, the effect on federated training, and a clean federated split.
+
+Image features come from [DINOv2](https://github.com/facebookresearch/dinov2) (Apache 2.0). This is a separate follow-up to [FL-DermaBench](https://github.com/hardikchauhan21/FL-DermaBench), a team project by Pranav Mahajan, Hardik Chauhan, Sumukh Chaturvedi and Ankush Gaur. None of its code is used here.
