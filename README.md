@@ -82,3 +82,7 @@ Image features come from [DINOv2](https://github.com/facebookresearch/dinov2) (A
 ## License
 
 The code is under the [MIT license](LICENSE). The ISIC photos are CC BY-NC and are not included, so a model trained on them is for non-commercial use only.
+
+## Credits
+
+Built by [Hardik Chauhan](https://github.com/hardikchauhan21), with help from Claude (Anthropic).
