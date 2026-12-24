@@ -12,4 +12,4 @@
 - It misses about half of melanomas.
 - Results on a hospital outside training are lower.
 - Skin tone is not recorded in this data, and the ISIC archive is known to contain mostly light skin. Fairness was not measured.
-- A lesion ID was missing for some images. Those count as separate lesions, so a little leakage could remain.
+- 2,084 of the 25,331 ISIC 2019 images have no lesion ID. None of them is used here. There is no patient ID, so two lesions of one person can be on both sides of the split.
